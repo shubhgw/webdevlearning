@@ -1,15 +1,26 @@
+let b1 = document.getElementById("b1");
+let b2 = document.getElementById("b2");
 
-let butt = document.getElementById("b1");
+function action(obj) {
+  obj.target.style.backgroundColor = "pink";
+}
 
+// Method 1
+b1.addEventListener(
+  "click",
+  action,
+  //   action can be : click , hover, doubleclick, mouseover, mouseout, mouseup, mousedown, mousemove, rightclick- check mdn references for broder info about these
+);
 
-butt.addEventListener("dblclick", ()=> {
-    // action can be : click , hover, doubleclick, mouseover, mouseout, mouseup, mousedown, mousemove, rightclick- check mdn references for broder info about these
-    alert("Button b1 was cliked!")
-    document.querySelector(".box").innerHTML = "<h3> Faaaaaaaa </h3>"
-})
+// // Method 2
+b2.onclick = action;
 
-document.addEventListener("keydown", (event)=> {
-    console.log(event)
-})
+// -----------------------------------------------------
 
+const output = document.querySelector("#output");
+function handleClick(e) {
+  output.textContent += `You clicked on a ${e.currentTarget.tagName} element\n`;
+}
 
+const container = document.querySelector("#container");
+container.addEventListener("click", handleClick);
